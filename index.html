@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Греческие Артикли (No Repeats)</title>
+    <title>Греческие Артикли</title>
     <style>
         :root {
             --bg-body: #111827;
@@ -127,19 +127,34 @@
             cursor: pointer; color: var(--text-muted); line-height: 1;
         }
 
-        /* SETTINGS */
+        /* SETTINGS (ОБНОВЛЕНО) */
         .settings-group { margin-bottom: 20px; }
         .settings-title { 
             font-size: 0.9rem; color: var(--primary); 
             font-weight: bold; margin-bottom: 10px; text-transform: uppercase;
         }
-        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .checkbox-item {
-            display: flex; align-items: center; background: rgba(255,255,255,0.05);
-            padding: 10px; border-radius: 8px; cursor: pointer;
+        /* Теперь это Flex, а не Grid */
+        .checkbox-grid { 
+            display: flex; 
+            gap: 8px; 
+            width: 100%;
         }
-        .checkbox-item input { accent-color: var(--primary); margin-right: 10px; transform: scale(1.2); }
-        .checkbox-full { grid-column: span 2; }
+        .checkbox-item {
+            flex: 1; /* Растягиваем равномерно */
+            display: flex; 
+            align-items: center; 
+            justify-content: center; /* Центрируем контент */
+            background: rgba(255,255,255,0.05);
+            padding: 10px 5px; /* Меньше отступы по бокам */
+            border-radius: 8px; 
+            cursor: pointer;
+            font-size: 0.9rem; /* Чуть компактнее текст */
+        }
+        .checkbox-item input { 
+            accent-color: var(--primary); 
+            margin-right: 8px; 
+            transform: scale(1.1); 
+        }
 
         /* TABLE */
         table.greek-table {
@@ -212,9 +227,9 @@
         <div class="settings-group">
             <div class="settings-title">Род</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> Мужской</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Женский</label>
-                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> Средний</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> Муж</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Жен</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> Ср</label>
             </div>
         </div>
 
@@ -229,9 +244,9 @@
         <div class="settings-group">
             <div class="settings-title">Падеж</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> Именит.</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Родит.</label>
-                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Винит.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> Им</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Род</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Вин</label>
             </div>
         </div>
 
@@ -283,7 +298,7 @@
     let currentFilters = { gender: [], number: [], case: [] };
     
     let currentArticle = null;
-    let lastArticle = null; // Для запоминания последнего вопроса
+    let lastArticle = null;
     let selectedGender = null;
     let selectedNumber = null;
     let selectedCase = null;
@@ -318,7 +333,7 @@
         }
 
         currentFilters = filters;
-        lastArticle = null; // Сброс памяти повторов при смене настроек
+        lastArticle = null; // Сброс памяти повторов
 
         document.getElementById('rowGender').classList.toggle('hidden', filters.gender.length === 1);
         document.getElementById('rowNumber').classList.toggle('hidden', filters.number.length === 1);
@@ -329,28 +344,23 @@
     }
 
     function nextQuestion() {
-        // Логика предотвращения повторов
         let newArticle;
         
         if (validArticles.length === 1) {
-            // Если всего 1 вариант, выбора нет
             newArticle = validArticles[0];
         } else {
-            // Если вариантов > 1, крутим рандом пока не выпадет новый
             do {
                 newArticle = validArticles[Math.floor(Math.random() * validArticles.length)];
             } while (newArticle === lastArticle);
         }
 
         currentArticle = newArticle;
-        lastArticle = newArticle; // Запоминаем текущий как "последний"
+        lastArticle = newArticle;
         
-        // Сброс выбора
         selectedGender = null;
         selectedNumber = null;
         selectedCase = null;
 
-        // Автозаполнение
         if (currentFilters.gender.length === 1) selectedGender = currentFilters.gender[0];
         if (currentFilters.number.length === 1) selectedNumber = currentFilters.number[0];
         if (currentFilters.case.length === 1) selectedCase = currentFilters.case[0];
@@ -407,28 +417,4 @@
             resultBox.innerHTML = `
                 <span style="color:var(--error); font-weight:bold; margin-bottom:5px;">Ошибка</span>
                 <div class="correction">
-                    Верно: ${correctGenders} | ${correctNumbers} | ${correctCases}
-                </div>
-            `;
-            resultBox.className = "result-message visible";
-            endRound();
-        }
-    }
-
-    function endRound() {
-        document.getElementById("checkBtn").classList.add("hidden");
-        document.getElementById("nextBtn").classList.remove("hidden");
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    
-    document.querySelectorAll('.modal-overlay').forEach(ov => {
-        ov.addEventListener('click', function(e) { if(e.target===this) this.classList.remove('open'); });
-    });
-
-    initGame();
-</script>
-
-</body>
-</html>
+                    Верно: ${
