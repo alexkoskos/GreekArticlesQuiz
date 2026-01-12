@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Греческие Артикли (Full Text)</title>
+    <title>Греческие Артикли (Stable)</title>
     <style>
         :root {
             --bg-body: #111827;
@@ -25,33 +25,37 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            height: 100dvh;
             margin: 0;
-            padding: 10px;
-            overscroll-behavior: none; 
+            padding: 0;
+            overflow: hidden; 
         }
 
         .container {
             background-color: var(--bg-card);
-            padding: 1.5rem;
             border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            width: 100%;
+            width: 96%;
             max-width: 400px;
-            text-align: center;
-            position: relative;
-            border: 1px solid rgba(255,255,255,0.05);
-            height: 640px; 
+            
+            /* ФИКСИРОВАННАЯ ВЫСОТА */
+            height: 96dvh; 
+            max-height: 700px; 
+            
             display: flex;
             flex-direction: column;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
         }
 
         /* HEADER */
         .top-header {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; flex-shrink: 0;
+            margin-bottom: 8px; flex-shrink: 0;
         }
-        h1 { font-size: 1.1rem; margin: 0; font-weight: 700; letter-spacing: 0.5px;}
+        h1 { font-size: 1rem; margin: 0; font-weight: 700; letter-spacing: 0.5px;}
 
         .icon-btn {
             background: none; border: none; color: var(--text-muted);
@@ -66,66 +70,64 @@
             display: flex;
             background: rgba(0,0,0,0.3);
             border-radius: 10px;
-            padding: 4px;
-            margin-bottom: 10px;
+            padding: 3px;
+            margin-bottom: 8px;
             flex-shrink: 0;
+            height: 36px;
         }
         .mode-btn {
-            flex: 1; padding: 8px; border: none; background: transparent;
-            color: var(--text-muted); font-size: 0.85rem; cursor: pointer;
+            flex: 1; padding: 0; border: none; background: transparent;
+            color: var(--text-muted); font-size: 0.8rem; cursor: pointer;
             border-radius: 8px; transition: all 0.2s; font-weight: 500;
+            display: flex; align-items: center; justify-content: center;
         }
         .mode-btn.active {
             background: var(--bg-btn); color: white; font-weight: 600;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
         }
 
         /* SCORE */
         .score-board {
             display: flex; justify-content: center; gap: 15px;
-            font-size: 0.9rem; font-weight: 600;
-            margin-bottom: 10px;
+            font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 5px;
             background: rgba(0,0,0,0.2);
-            padding: 6px; border-radius: 12px;
-            width: fit-content; margin: 0 auto 10px auto;
+            padding: 4px 8px; border-radius: 10px;
+            width: fit-content; margin: 0 auto 5px auto;
             flex-shrink: 0;
         }
 
         /* QUESTION AREA */
         .question-area {
             flex-shrink: 0;
-            height: 120px;
+            height: 90px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
         }
         .article-display {
-            font-size: 4rem; font-weight: 800; color: var(--primary);
+            font-size: 3.5rem; font-weight: 800; color: var(--primary);
             line-height: 1;
             text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
         }
         .article-display.text-mode { 
-            font-size: 1rem; /* Чуть меньше шрифт, чтобы полные слова влезали */
-            font-weight: 600; color: var(--text-main); 
-            text-shadow: none; line-height: 1.4;
-            display: flex; flex-direction: column; gap: 6px;
+            font-size: 0.95rem; font-weight: 600; color: var(--text-main); 
+            text-shadow: none; line-height: 1.3;
+            display: flex; flex-direction: column; gap: 4px;
             width: 100%;
         }
-        .param-line { 
-            background: rgba(255,255,255,0.05); 
-            padding: 4px 8px; 
-            border-radius: 6px;
-            word-break: break-word; /* Перенос длинных слов если нужно */
-        }
+        .param-line { background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px;}
 
         /* CONTENT AREA */
         .content-area {
-            flex-grow: 1;
+            flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: center; 
             position: relative;
+            padding: 5px 0;
         }
 
         .input-row { margin-bottom: 8px; }
@@ -138,66 +140,93 @@
 
         .options-grid { display: flex; gap: 6px; width: 100%; }
 
-        .option-btn {
-            flex: 1; padding: 12px 2px; border: none;
-            background: var(--bg-btn); border-radius: var(--radius);
-            cursor: pointer; font-size: 0.85rem; color: var(--text-muted);
-            font-weight: 500; display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s; min-width: 0; white-space: nowrap;
+        /* BUTTONS */
+        .option-btn, .word-btn {
+            border: none;
+            background: var(--bg-btn); 
+            border-radius: var(--radius);
+            cursor: pointer; 
+            color: var(--text-muted);
+            font-weight: 600; 
+            transition: all 0.15s;
+            height: 42px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
         }
+
+        .option-btn { flex: 1; font-size: 0.85rem; }
         .option-btn:active { transform: scale(0.96); }
         .option-btn.selected {
             background-color: var(--primary); color: white;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); font-weight: 600;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
         }
 
         .word-grid {
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-            margin-top: 10px;
+            margin-top: 5px;
         }
         .word-btn {
-            background: var(--bg-btn); color: var(--text-main);
-            border: none; padding: 12px 0; border-radius: var(--radius);
-            font-size: 1.2rem; font-weight: bold; cursor: pointer;
-            transition: all 0.2s;
+            width: 100%; font-size: 1.2rem; color: var(--text-main);
         }
         .word-btn:active { transform: scale(0.95); }
         .word-btn.correct { background: var(--success); color: white; }
         .word-btn.wrong { background: var(--error); color: white; opacity: 0.5; }
 
-        /* BOTTOM AREA */
+        /* BOTTOM AREA (FIXED HEIGHT) */
         .bottom-area {
-            margin-top: auto;
-            padding-top: 10px;
             flex-shrink: 0;
+            /* Фиксируем высоту: 
+               40px (result) + 10px (margin) + 50px (button) + padding 
+            */
+            height: 120px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Прижимаем к низу */
+            position: relative;
+        }
+
+        /* RESULT MESSAGE (Inside Bottom Area) */
+        .result-placeholder {
+            height: 40px; 
+            margin-bottom: 8px;
+            width: 100%;
+            position: relative;
         }
 
         .result-message {
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            border-radius: var(--radius);
-            opacity: 0; 
-            transition: opacity 0.2s; 
-            margin-bottom: 10px;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; border-radius: var(--radius);
+            opacity: 0; transition: opacity 0.2s;
             background: rgba(0,0,0,0.2); 
-            white-space: nowrap; 
-            overflow: hidden;    
+            white-space: nowrap; overflow: hidden;    
         }
         .result-message.visible { opacity: 1; }
         .result-correct { color: var(--success); font-weight: bold; }
         .correction { color: var(--text-main); margin-left: 8px; }
 
+        /* ACTION BUTTONS (Inside Bottom Area) */
+        /* Кнопки теперь занимают фиксированное место. 
+           Даже если hidden, место под них в .bottom-area уже есть */
+        .btn-wrapper {
+            height: 50px;
+            width: 100%;
+            position: relative;
+        }
+
         .action-btn {
             background-color: var(--primary); color: white; border: none;
-            padding: 14px; font-size: 1rem; border-radius: var(--radius);
-            cursor: pointer; width: 100%; font-weight: 600;
+            width: 100%; height: 100%; 
+            font-size: 1rem; border-radius: var(--radius);
+            cursor: pointer; font-weight: 600;
             box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
             transition: background 0.2s;
+            display: flex; align-items: center; justify-content: center;
         }
         .action-btn:active { transform: scale(0.98); }
+        
         .hidden { display: none !important; }
 
         /* MODALS */
@@ -210,51 +239,45 @@
         .modal-overlay.open { opacity: 1; pointer-events: all; }
         .modal-content {
             background: var(--bg-card); color: var(--text-main);
-            padding: 24px; border-radius: 20px; width: 90%; max-width: 400px;
-            max-height: 85vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px; border-radius: 20px; width: 90%; max-width: 380px;
+            max-height: 85dvh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1);
         }
         .close-modal {
-            position: absolute; top: 15px; right: 20px;
-            background: none; border: none; font-size: 2rem;
+            position: absolute; top: 10px; right: 15px;
+            background: none; border: none; font-size: 1.5rem;
             cursor: pointer; color: var(--text-muted); line-height: 1;
         }
 
-        /* --- СТИЛИ ФИЛЬТРОВ (Заливка) --- */
-        .settings-group { margin-bottom: 20px; }
+        /* SETTINGS (FILLED) */
+        .settings-group { margin-bottom: 15px; }
         .settings-title { 
-            font-size: 0.9rem; color: var(--primary); 
-            font-weight: bold; margin-bottom: 10px; text-transform: uppercase;
+            font-size: 0.85rem; color: var(--primary); 
+            font-weight: bold; margin-bottom: 8px; text-transform: uppercase;
         }
-        .checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+        .checkbox-grid { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
         
-        /* Кнопка фильтра */
         .toggle-btn {
-            flex: 1; min-width: 80px; 
-            background: var(--bg-btn);
-            color: var(--text-muted);
-            border: none;
-            padding: 10px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
-            text-align: center; transition: all 0.2s; 
-            font-weight: 500; display: flex; align-items: center; justify-content: center;
+            flex: 1; min-width: 70px; 
+            background: var(--bg-btn); color: var(--text-muted);
+            border: none; padding: 10px; border-radius: 8px; 
+            cursor: pointer; font-size: 0.85rem; text-align: center; 
+            transition: all 0.2s; font-weight: 500; 
+            display: flex; align-items: center; justify-content: center;
         }
         .toggle-btn input { display: none; }
-        
-        /* Активное состояние (Заливка) */
         .toggle-btn:has(input:checked) {
-            background-color: var(--primary-dark);
-            color: white;         
-            font-weight: 600;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            background-color: var(--primary-dark); color: white;         
+            font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
 
         /* TABLE */
         table.greek-table {
             width: 100%; border-collapse: separate; border-spacing: 0;
-            margin-top: 10px; font-size: 0.9rem; border: 1px solid #374151;
+            margin-top: 10px; font-size: 0.85rem; border: 1px solid #374151;
             border-radius: 8px; overflow: hidden;
         }
         .greek-table th, .greek-table td {
-            padding: 10px 4px; text-align: center;
+            padding: 8px 2px; text-align: center;
             border-bottom: 1px solid #374151; border-right: 1px solid #374151;
         }
         .greek-table th { background-color: #111827; color: var(--text-muted); }
@@ -325,9 +348,13 @@
     </div>
 
     <div class="bottom-area">
-        <div id="resultBox" class="result-message"></div>
-        <button id="checkBtn" class="action-btn" onclick="checkAnswer()">Проверить</button>
-        <button id="nextBtn" class="action-btn hidden" onclick="nextQuestion()">Следующий →</button>
+        <div class="result-placeholder">
+            <div id="resultBox" class="result-message"></div>
+        </div>
+        <div class="btn-wrapper">
+            <button id="checkBtn" class="action-btn" onclick="checkAnswer()">Проверить</button>
+            <button id="nextBtn" class="action-btn hidden" onclick="nextQuestion()">Следующий →</button>
+        </div>
     </div>
 </div>
 
@@ -335,7 +362,7 @@
     <div class="modal-content">
         <button class="close-modal" onclick="applySettings()">&times;</button>
         <h2 style="margin-top:0;">Фильтр артиклей</h2>
-        <p style="color:#9ca3af; font-size:0.9rem; margin-bottom:15px;">Выберите, какие формы использовать:</p>
+        <p style="color:#9ca3af; font-size:0.85rem; margin-bottom:15px;">Выберите, какие формы использовать:</p>
 
         <div class="settings-group">
             <div class="settings-title">Род</div>
@@ -512,7 +539,7 @@
         else {
             document.getElementById("checkBtn").classList.add("hidden");
             
-            // ИСПОЛЬЗУЕМ ПОЛНЫЕ СЛОВА (не сокращая)
+            // ИСПОЛЬЗУЕМ ПОЛНЫЕ СЛОВА
             const genderMap = { m: "Мужской", f: "Женский", n: "Средний" };
             const numberMap = { s: "Единственное", p: "Множественное" };
             const caseMap = { nom: "Именительный", gen: "Родительный", acc: "Винительный" };
@@ -530,7 +557,7 @@
             const wordGrid = document.getElementById("wordGrid");
             wordGrid.innerHTML = "";
             
-            // Генерируем кнопки ТОЛЬКО из доступных артиклей (с учетом фильтра)
+            // Генерируем кнопки ТОЛЬКО из доступных (по фильтру) артиклей
             const possibleWordsSet = new Set(validArticles.map(art => art.text));
             const possibleWordsArray = Array.from(possibleWordsSet);
             const shuffledWords = possibleWordsArray.sort(() => Math.random() - 0.5);
