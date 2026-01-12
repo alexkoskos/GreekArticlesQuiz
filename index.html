@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Греческие Артикли</title>
+    <title>Греческие Артикли (Dual Mode)</title>
     <style>
         :root {
             --bg-body: #111827;
@@ -43,10 +43,20 @@
         }
 
         .top-bar {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;
         }
 
-        h1 { font-size: 1.2rem; margin: 0; font-weight: 600; }
+        /* СЧЕТЧИК */
+        .score-board {
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .score-val { color: var(--text-main); }
 
         .icon-btn {
             background: none; border: none; color: var(--text-muted);
@@ -56,11 +66,14 @@
         }
         
         .article-display {
-            font-size: 4.5rem; font-weight: 800; color: var(--primary);
-            margin: 0.5rem 0 1rem 0; line-height: 1;
+            font-size: 3.5rem; font-weight: 800; color: var(--primary);
+            margin: 0.5rem 0 1rem 0; line-height: 1.1;
             text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
-            min-height: 72px;
+            min-height: 60px;
+            display: flex; align-items: center; justify-content: center;
         }
+        /* Уменьшаем шрифт, если это текст задания (Режим 2) */
+        .article-display.text-mode { font-size: 1.3rem; font-weight: 600; color: var(--text-main); text-shadow: none; line-height: 1.4; }
 
         .input-row { margin-bottom: 10px; }
 
@@ -85,6 +98,29 @@
             background-color: var(--primary); color: white;
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); font-weight: 600;
         }
+        
+        /* Сетка для Режима 2 (Выбор слова) */
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .word-btn {
+            background: var(--bg-btn);
+            color: var(--text-main);
+            border: none;
+            padding: 15px 0;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .word-btn:active { transform: scale(0.95); }
+        .word-btn.correct { background: var(--success); color: white; }
+        .word-btn.wrong { background: var(--error); color: white; opacity: 0.5; }
+
 
         .action-area { margin-top: 2rem; }
         .action-btn {
@@ -133,26 +169,21 @@
             font-size: 0.9rem; color: var(--primary); 
             font-weight: bold; margin-bottom: 10px; text-transform: uppercase;
         }
-        .checkbox-grid { 
-            display: flex; 
-            gap: 8px; 
-            width: 100%;
+        .checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+        .toggle-btn {
+            flex: 1; min-width: 80px; background: rgba(255,255,255,0.05); color: var(--text-muted);
+            padding: 12px 10px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+            text-align: center; transition: all 0.2s; border: 2px solid transparent;
+            font-weight: 500; display: flex; align-items: center; justify-content: center;
         }
-        .checkbox-item {
-            flex: 1;
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            background: rgba(255,255,255,0.05);
-            padding: 10px 5px; 
-            border-radius: 8px; 
-            cursor: pointer;
-            font-size: 0.9rem;
+        .toggle-btn input { display: none; }
+        .toggle-btn:has(input:checked) {
+            background-color: var(--primary); color: white; font-weight: 600;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
         }
-        .checkbox-item input { 
-            accent-color: var(--primary); 
-            margin-right: 8px; 
-            transform: scale(1.1); 
+        /* Mode Switcher */
+        .mode-switcher {
+            display: flex; gap: 10px; margin-bottom: 20px;
         }
 
         /* TABLE */
@@ -176,7 +207,13 @@
         <button class="icon-btn" onclick="openModal('articlesModal')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
         </button>
-        <h1>Греческие Артикли</h1>
+        
+        <div class="score-board">
+            <span style="color:#10b981">✔</span> <span id="scoreCorrect" class="score-val">0</span>
+            <span style="color:#555">|</span>
+            <span style="color:#ef4444">✘</span> <span id="scoreWrong" class="score-val">0</span>
+        </div>
+
         <button class="icon-btn" onclick="openModal('settingsModal')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
@@ -184,30 +221,38 @@
     
     <div class="article-display" id="questionBox">...</div>
 
-    <div id="rowGender" class="input-row">
-        <div class="section-label">Род</div>
-        <div class="options-grid">
-            <div class="option-btn" onclick="selectOption('gender', 'm', this)">Мужской</div>
-            <div class="option-btn" onclick="selectOption('gender', 'f', this)">Женский</div>
-            <div class="option-btn" onclick="selectOption('gender', 'n', this)">Средний</div>
+    <div id="interfaceIdentify">
+        <div id="rowGender" class="input-row">
+            <div class="section-label">Род</div>
+            <div class="options-grid">
+                <div class="option-btn" onclick="selectOption('gender', 'm', this)">Мужской</div>
+                <div class="option-btn" onclick="selectOption('gender', 'f', this)">Женский</div>
+                <div class="option-btn" onclick="selectOption('gender', 'n', this)">Средний</div>
+            </div>
+        </div>
+
+        <div id="rowNumber" class="input-row">
+            <div class="section-label">Число</div>
+            <div class="options-grid">
+                <div class="option-btn" onclick="selectOption('number', 's', this)">Единств.</div>
+                <div class="option-btn" onclick="selectOption('number', 'p', this)">Множеств.</div>
+            </div>
+        </div>
+
+        <div id="rowCase" class="input-row">
+            <div class="section-label">Падеж</div>
+            <div class="options-grid">
+                <div class="option-btn" onclick="selectOption('case', 'nom', this)">Именит.</div>
+                <div class="option-btn" onclick="selectOption('case', 'gen', this)">Родит.</div>
+                <div class="option-btn" onclick="selectOption('case', 'acc', this)">Винит.</div>
+            </div>
         </div>
     </div>
 
-    <div id="rowNumber" class="input-row">
-        <div class="section-label">Число</div>
-        <div class="options-grid">
-            <div class="option-btn" onclick="selectOption('number', 's', this)">Единств.</div>
-            <div class="option-btn" onclick="selectOption('number', 'p', this)">Множеств.</div>
-        </div>
-    </div>
-
-    <div id="rowCase" class="input-row">
-        <div class="section-label">Падеж</div>
-        <div class="options-grid">
-            <div class="option-btn" onclick="selectOption('case', 'nom', this)">Именит.</div>
-            <div class="option-btn" onclick="selectOption('case', 'gen', this)">Родит.</div>
-            <div class="option-btn" onclick="selectOption('case', 'acc', this)">Винит.</div>
-        </div>
+    <div id="interfaceSelect" class="hidden">
+        <div class="section-label">Выберите верный артикль:</div>
+        <div class="word-grid" id="wordGrid">
+            </div>
     </div>
 
     <div class="action-area">
@@ -221,31 +266,42 @@
     <div class="modal-content">
         <button class="close-modal" onclick="applySettings()">&times;</button>
         <h2 style="margin-top:0;">Настройки</h2>
-        <p style="color:#9ca3af; font-size:0.9rem; margin-bottom:15px;">Выберите, что тренировать:</p>
 
         <div class="settings-group">
-            <div class="settings-title">Род</div>
+            <div class="settings-title">Режим игры</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> Муж</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Жен</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> Ср</label>
+                <label class="toggle-btn">
+                    <input type="radio" name="gameMode" value="identify" checked> Угадать параметры
+                </label>
+                <label class="toggle-btn">
+                    <input type="radio" name="gameMode" value="select"> Выбрать артикль
+                </label>
             </div>
         </div>
 
         <div class="settings-group">
-            <div class="settings-title">Число</div>
+            <div class="settings-title">Фильтр: Род</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="s" checked> Единств.</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="p" checked> Множеств.</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> Мужской</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Женский</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> Средний</label>
             </div>
         </div>
 
         <div class="settings-group">
-            <div class="settings-title">Падеж</div>
+            <div class="settings-title">Фильтр: Число</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> Им</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Род</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Вин</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="number" value="s" checked> Единственное</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="number" value="p" checked> Множественное</label>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <div class="settings-title">Фильтр: Падеж</div>
+            <div class="checkbox-grid">
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> Именительный</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Родительный</label>
+                <label class="toggle-btn"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Винительный</label>
             </div>
         </div>
 
@@ -293,11 +349,20 @@
         { text: "των", gender: ["m", "f", "n"], number: ["p"], case: ["gen"] }
     ];
 
+    // Все уникальные формы артиклей для кнопок во втором режиме
+    const uniqueWords = ["ο", "η", "το", "τον", "την", "του", "της", "οι", "τα", "τους", "τις", "των"];
+
+    // Глобальные переменные
     let validArticles = [];
     let currentFilters = { gender: [], number: [], case: [] };
+    let currentMode = 'identify'; // 'identify' (угадай параметры) or 'select' (выбери слово)
+    
+    let score = { correct: 0, wrong: 0 };
     
     let currentArticle = null;
     let lastArticle = null;
+    
+    // Переменные для Режима 1
     let selectedGender = null;
     let selectedNumber = null;
     let selectedCase = null;
@@ -307,6 +372,13 @@
     }
 
     function applySettings() {
+        // 1. Считываем режим
+        const modeRadios = document.getElementsByName('gameMode');
+        for (const radio of modeRadios) {
+            if (radio.checked) currentMode = radio.value;
+        }
+
+        // 2. Считываем фильтры
         const checkboxes = document.querySelectorAll('.filter-chk');
         const filters = { gender: [], number: [], case: [] };
         
@@ -319,6 +391,7 @@
             return; 
         }
 
+        // 3. Формируем пул вопросов
         validArticles = allArticles.filter(art => {
             const gMatch = art.gender.some(g => filters.gender.includes(g));
             const nMatch = art.number.some(n => filters.number.includes(n));
@@ -332,19 +405,37 @@
         }
 
         currentFilters = filters;
-        lastArticle = null; // Сброс памяти повторов
+        lastArticle = null;
 
-        document.getElementById('rowGender').classList.toggle('hidden', filters.gender.length === 1);
-        document.getElementById('rowNumber').classList.toggle('hidden', filters.number.length === 1);
-        document.getElementById('rowCase').classList.toggle('hidden', filters.case.length === 1);
+        // 4. Настройка интерфейса под режим
+        const qBox = document.getElementById("questionBox");
+        const interfaceIdent = document.getElementById("interfaceIdentify");
+        const interfaceSel = document.getElementById("interfaceSelect");
+
+        if (currentMode === 'identify') {
+            // Режим: Показывать слово, скрывать кнопки выбора слова
+            qBox.classList.remove('text-mode');
+            interfaceIdent.classList.remove('hidden');
+            interfaceSel.classList.add('hidden');
+            
+            // Логика скрытия рядов для Режима 1 (как раньше)
+            document.getElementById('rowGender').classList.toggle('hidden', filters.gender.length === 1);
+            document.getElementById('rowNumber').classList.toggle('hidden', filters.number.length === 1);
+            document.getElementById('rowCase').classList.toggle('hidden', filters.case.length === 1);
+        } else {
+            // Режим: Показывать текст параметров, показывать сетку слов
+            qBox.classList.add('text-mode');
+            interfaceIdent.classList.add('hidden');
+            interfaceSel.classList.remove('hidden');
+        }
 
         closeModal('settingsModal');
         nextQuestion();
     }
 
     function nextQuestion() {
+        // Выбор случайного вопроса без повтора
         let newArticle;
-        
         if (validArticles.length === 1) {
             newArticle = validArticles[0];
         } else {
@@ -352,35 +443,72 @@
                 newArticle = validArticles[Math.floor(Math.random() * validArticles.length)];
             } while (newArticle === lastArticle);
         }
-
         currentArticle = newArticle;
         lastArticle = newArticle;
         
-        selectedGender = null;
-        selectedNumber = null;
-        selectedCase = null;
-
-        if (currentFilters.gender.length === 1) selectedGender = currentFilters.gender[0];
-        if (currentFilters.number.length === 1) selectedNumber = currentFilters.number[0];
-        if (currentFilters.case.length === 1) selectedCase = currentFilters.case[0];
-        
-        document.getElementById("questionBox").textContent = currentArticle.text;
-        
+        // Сброс UI
         const resultBox = document.getElementById("resultBox");
         resultBox.textContent = "";
         resultBox.className = "result-message";
         
-        document.getElementById("checkBtn").classList.remove("hidden");
         document.getElementById("nextBtn").classList.add("hidden");
 
-        document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+        // --- ЛОГИКА РЕЖИМА 1 (Угадай параметры) ---
+        if (currentMode === 'identify') {
+            document.getElementById("questionBox").textContent = currentArticle.text;
+            document.getElementById("checkBtn").classList.remove("hidden");
+            
+            selectedGender = null; selectedNumber = null; selectedCase = null;
+            // Автозаполнение единственных вариантов
+            if (currentFilters.gender.length === 1) selectedGender = currentFilters.gender[0];
+            if (currentFilters.number.length === 1) selectedNumber = currentFilters.number[0];
+            if (currentFilters.case.length === 1) selectedCase = currentFilters.case[0];
+
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+        } 
+        
+        // --- ЛОГИКА РЕЖИМА 2 (Выбери артикль) ---
+        else {
+            document.getElementById("checkBtn").classList.add("hidden"); // Тут не нужна кнопка "Проверить", клик по слову = проверка
+            
+            // Формируем описание для вопроса
+            const genderMap = { m: "Мужской", f: "Женский", n: "Средний" };
+            const numberMap = { s: "Единств.", p: "Множеств." };
+            const caseMap = { nom: "Именит.", gen: "Родит.", acc: "Винит." };
+            
+            // Берем первый подходящий вариант из параметров (просто для отображения)
+            // Важно: мы берем только те параметры, которые РЕАЛЬНО есть у этого артикля
+            // Если фильтры узкие, пользователь может угадать.
+            
+            // Чтобы не путать, показываем все валидные параметры этого артикля
+            let gText = currentArticle.gender.map(x => genderMap[x]).join("/");
+            let nText = currentArticle.number.map(x => numberMap[x]).join("/");
+            let cText = currentArticle.case.map(x => caseMap[x]).join("/");
+            
+            document.getElementById("questionBox").innerHTML = `${gText}<br>${nText}<br>${cText}`;
+
+            // Генерируем кнопки слов
+            const wordGrid = document.getElementById("wordGrid");
+            wordGrid.innerHTML = "";
+            
+            // Перемешиваем массив слов
+            const shuffledWords = [...uniqueWords].sort(() => Math.random() - 0.5);
+            
+            shuffledWords.forEach(word => {
+                const btn = document.createElement("button");
+                btn.className = "word-btn";
+                btn.textContent = word;
+                btn.onclick = () => checkWordAnswer(word, btn);
+                wordGrid.appendChild(btn);
+            });
+        }
     }
 
+    // --- ФУНКЦИИ РЕЖИМА 1 ---
     function selectOption(type, value, btnElement) {
         const parent = btnElement.parentElement;
         parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
         btnElement.classList.add('selected');
-
         if (type === 'gender') selectedGender = value;
         if (type === 'number') selectedNumber = value;
         if (type === 'case') selectedCase = value;
@@ -396,32 +524,71 @@
             return;
         }
 
-        const isGenderCorrect = currentArticle.gender.includes(selectedGender);
-        const isNumberCorrect = currentArticle.number.includes(selectedNumber);
-        const isCaseCorrect = currentArticle.case.includes(selectedCase);
+        const isG = currentArticle.gender.includes(selectedGender);
+        const isN = currentArticle.number.includes(selectedNumber);
+        const isC = currentArticle.case.includes(selectedCase);
 
-        if (isGenderCorrect && isNumberCorrect && isCaseCorrect) {
-            resultBox.textContent = "Правильно! Молодец 🎉";
-            resultBox.className = "result-message visible result-correct";
-            endRound();
+        if (isG && isN && isC) {
+            handleCorrect(resultBox);
+        } else {
+            handleWrong(resultBox);
+        }
+    }
+
+    // --- ФУНКЦИИ РЕЖИМА 2 ---
+    function checkWordAnswer(selectedWord, btnElement) {
+        // Блокируем все кнопки
+        document.querySelectorAll('.word-btn').forEach(b => b.disabled = true);
+        
+        const resultBox = document.getElementById("resultBox");
+        resultBox.classList.add("visible");
+
+        if (selectedWord === currentArticle.text) {
+            btnElement.classList.add("correct");
+            handleCorrect(resultBox);
+        } else {
+            btnElement.classList.add("wrong");
+            // Подсвечиваем правильный
+            document.querySelectorAll('.word-btn').forEach(b => {
+                if (b.textContent === currentArticle.text) b.classList.add("correct");
+            });
+            handleWrong(resultBox, true);
+        }
+    }
+
+    // --- ОБЩАЯ ЛОГИКА РЕЗУЛЬТАТОВ ---
+    function handleCorrect(resultBox) {
+        score.correct++;
+        updateScore();
+        resultBox.textContent = "Правильно! Молодец 🎉";
+        resultBox.className = "result-message visible result-correct";
+        endRound();
+    }
+
+    function handleWrong(resultBox, isMode2 = false) {
+        score.wrong++;
+        updateScore();
+        
+        if (isMode2) {
+             resultBox.innerHTML = `<span style="color:var(--error); font-weight:bold">Ошибка</span><div class="correction">Правильно: ${currentArticle.text}</div>`;
         } else {
             const genderMap = { m: "Муж", f: "Жен", n: "Ср" };
             const numberMap = { s: "Ед", p: "Мн" };
-            const caseMap = { nom: "Именит.", gen: "Родит.", acc: "Винит." };
-
-            const correctGenders = currentArticle.gender.map(g => genderMap[g]).join("/");
-            const correctNumbers = currentArticle.number.map(n => numberMap[n]).join("/");
-            const correctCases = currentArticle.case.map(c => caseMap[c]).join("/");
-
+            const caseMap = { nom: "Им", gen: "Род", acc: "Вин" };
+            const correctStr = `${currentArticle.gender.map(g=>genderMap[g]).join("/")} | ${currentArticle.number.map(n=>numberMap[n]).join("/")} | ${currentArticle.case.map(c=>caseMap[c]).join("/")}`;
+            
             resultBox.innerHTML = `
                 <span style="color:var(--error); font-weight:bold; margin-bottom:5px;">Ошибка</span>
-                <div class="correction">
-                    Верно: ${correctGenders} | ${correctNumbers} | ${correctCases}
-                </div>
+                <div class="correction">Верно: ${correctStr}</div>
             `;
-            resultBox.className = "result-message visible";
-            endRound();
         }
+        resultBox.className = "result-message visible";
+        endRound();
+    }
+
+    function updateScore() {
+        document.getElementById("scoreCorrect").textContent = score.correct;
+        document.getElementById("scoreWrong").textContent = score.wrong;
     }
 
     function endRound() {
@@ -429,9 +596,9 @@
         document.getElementById("nextBtn").classList.remove("hidden");
     }
 
+    // --- MODAL UTILS ---
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    
     document.querySelectorAll('.modal-overlay').forEach(ov => {
         ov.addEventListener('click', function(e) { if(e.target===this) this.classList.remove('open'); });
     });
