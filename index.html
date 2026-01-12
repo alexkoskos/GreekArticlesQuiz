@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Греческие Артикли (No Repeats)</title>
+    <style>
+        :root {
+            --bg-body: #111827;
+            --bg-card: #1f2937;
+            --bg-btn:  #374151;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --error: #ef4444;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            overscroll-behavior: none; 
+        }
+
+        .container {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;
+        }
+
+        h1 { font-size: 1.2rem; margin: 0; font-weight: 600; }
+
+        .icon-btn {
+            background: none; border: none; color: var(--text-muted);
+            cursor: pointer; padding: 8px; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .article-display {
+            font-size: 4.5rem; font-weight: 800; color: var(--primary);
+            margin: 0.5rem 0 1rem 0; line-height: 1;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            min-height: 72px;
+        }
+
+        .input-row { margin-bottom: 10px; }
+
+        .section-label {
+            font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+            margin-top: 5px; margin-bottom: 8px; text-transform: uppercase;
+            letter-spacing: 1px; text-align: left; padding-left: 2px;
+        }
+
+        .options-grid { display: flex; gap: 8px; width: 100%; }
+
+        .option-btn {
+            flex: 1; padding: 12px 4px; border: none;
+            background: var(--bg-btn); border-radius: var(--radius);
+            cursor: pointer; font-size: 0.9rem; color: var(--text-muted);
+            font-weight: 500; display: flex; align-items: center; justify-content: center;
+            -webkit-tap-highlight-color: transparent; user-select: none;
+            transition: all 0.2s;
+        }
+        .option-btn:active { transform: scale(0.96); }
+        .option-btn.selected {
+            background-color: var(--primary); color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); font-weight: 600;
+        }
+
+        .action-area { margin-top: 2rem; }
+        .action-btn {
+            background-color: var(--primary); color: white; border: none;
+            padding: 16px; font-size: 1rem; border-radius: var(--radius);
+            cursor: pointer; width: 100%; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: background 0.2s;
+        }
+        .action-btn:active { transform: scale(0.98); }
+        .hidden { display: none !important; }
+
+        .result-message {
+            margin-top: 10px; min-height: 3.5em; font-size: 0.95rem;
+            line-height: 1.5; border-radius: var(--radius); padding: 10px;
+            display: flex; flex-direction: column; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .result-message.visible { opacity: 1; background: rgba(0,0,0,0.2); }
+        .result-correct { color: var(--success); font-weight: bold; }
+        .result-wrong { color: var(--error); }
+        .correction { color: var(--text-main); font-size: 0.9rem; margin-top: 4px; opacity: 0.9;}
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .modal-content {
+            background: var(--bg-card); color: var(--text-main);
+            padding: 24px; border-radius: 20px; width: 90%; max-width: 400px;
+            max-height: 85vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .close-modal {
+            position: absolute; top: 15px; right: 20px;
+            background: none; border: none; font-size: 2rem;
+            cursor: pointer; color: var(--text-muted); line-height: 1;
+        }
+
+        /* SETTINGS */
+        .settings-group { margin-bottom: 20px; }
+        .settings-title { 
+            font-size: 0.9rem; color: var(--primary); 
+            font-weight: bold; margin-bottom: 10px; text-transform: uppercase;
+        }
+        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .checkbox-item {
+            display: flex; align-items: center; background: rgba(255,255,255,0.05);
+            padding: 10px; border-radius: 8px; cursor: pointer;
+        }
+        .checkbox-item input { accent-color: var(--primary); margin-right: 10px; transform: scale(1.2); }
+        .checkbox-full { grid-column: span 2; }
+
+        /* TABLE */
+        table.greek-table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            margin-top: 10px; font-size: 0.9rem; border: 1px solid #374151;
+            border-radius: 8px; overflow: hidden;
+        }
+        .greek-table th, .greek-table td {
+            padding: 10px 4px; text-align: center;
+            border-bottom: 1px solid #374151; border-right: 1px solid #374151;
+        }
+        .greek-table th { background-color: #111827; color: var(--text-muted); }
+        .greek-table td { background-color: rgba(55, 65, 81, 0.3); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <button class="icon-btn" onclick="openModal('articlesModal')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+        </button>
+        <h1>Греческие Артикли</h1>
+        <button class="icon-btn" onclick="openModal('settingsModal')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+    </div>
+    
+    <div class="article-display" id="questionBox">...</div>
+
+    <div id="rowGender" class="input-row">
+        <div class="section-label">Род</div>
+        <div class="options-grid">
+            <div class="option-btn" onclick="selectOption('gender', 'm', this)">Мужской</div>
+            <div class="option-btn" onclick="selectOption('gender', 'f', this)">Женский</div>
+            <div class="option-btn" onclick="selectOption('gender', 'n', this)">Средний</div>
+        </div>
+    </div>
+
+    <div id="rowNumber" class="input-row">
+        <div class="section-label">Число</div>
+        <div class="options-grid">
+            <div class="option-btn" onclick="selectOption('number', 's', this)">Единств.</div>
+            <div class="option-btn" onclick="selectOption('number', 'p', this)">Множеств.</div>
+        </div>
+    </div>
+
+    <div id="rowCase" class="input-row">
+        <div class="section-label">Падеж</div>
+        <div class="options-grid">
+            <div class="option-btn" onclick="selectOption('case', 'nom', this)">Именит.</div>
+            <div class="option-btn" onclick="selectOption('case', 'gen', this)">Родит.</div>
+            <div class="option-btn" onclick="selectOption('case', 'acc', this)">Винит.</div>
+        </div>
+    </div>
+
+    <div class="action-area">
+        <div id="resultBox" class="result-message"></div>
+        <button id="checkBtn" class="action-btn" onclick="checkAnswer()">Проверить</button>
+        <button id="nextBtn" class="action-btn hidden" onclick="nextQuestion()">Следующий ?</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="applySettings()">&times;</button>
+        <h2 style="margin-top:0;">Настройки</h2>
+        <p style="color:#9ca3af; font-size:0.9rem; margin-bottom:15px;">Выберите, что тренировать:</p>
+
+        <div class="settings-group">
+            <div class="settings-title">Род</div>
+            <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> Мужской</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Женский</label>
+                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> Средний</label>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <div class="settings-title">Число</div>
+            <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="s" checked> Единств.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="p" checked> Множеств.</label>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <div class="settings-title">Падеж</div>
+            <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> Именит.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Родит.</label>
+                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Винит.</label>
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="applySettings()">Применить</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="articlesModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('articlesModal')">&times;</button>
+        <h2 style="margin-top:0;">Шпаргалка</h2>
+        
+        <div class="table-title">Единственное число</div>
+        <table class="greek-table">
+            <tr><th>Падеж</th><th>Муж</th><th>Жен</th><th>Ср</th></tr>
+            <tr><td>Им.</td><td>?</td><td>?</td><td>??</td></tr>
+            <tr><td>Род.</td><td>???</td><td>???</td><td>???</td></tr>
+            <tr><td>Вин.</td><td>???</td><td>???</td><td>??</td></tr>
+        </table>
+        <div class="table-title">Множественное число</div>
+        <table class="greek-table">
+            <tr><th>Падеж</th><th>Муж</th><th>Жен</th><th>Ср</th></tr>
+            <tr><td>Им.</td><td>??</td><td>??</td><td>??</td></tr>
+            <tr><td>Род.</td><td>???</td><td>???</td><td>???</td></tr>
+            <tr><td>Вин.</td><td>????</td><td>???</td><td>??</td></tr>
+        </table>
+        <br>
+        <button class="action-btn" style="background-color: var(--bg-btn);" onclick="closeModal('articlesModal')">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const allArticles = [
+        { text: "?", gender: ["m"], number: ["s"], case: ["nom"] },
+        { text: "?", gender: ["f"], number: ["s"], case: ["nom"] },
+        { text: "??", gender: ["n"], number: ["s"], case: ["nom", "acc"] },
+        { text: "???", gender: ["m"], number: ["s"], case: ["acc"] },
+        { text: "???", gender: ["f"], number: ["s"], case: ["acc"] },
+        { text: "???", gender: ["m", "n"], number: ["s"], case: ["gen"] },
+        { text: "???", gender: ["f"], number: ["s"], case: ["gen"] },
+        { text: "??", gender: ["m", "f"], number: ["p"], case: ["nom"] },
+        { text: "??", gender: ["n"], number: ["p"], case: ["nom", "acc"] },
+        { text: "????", gender: ["m"], number: ["p"], case: ["acc"] },
+        { text: "???", gender: ["f"], number: ["p"], case: ["acc"] },
+        { text: "???", gender: ["m", "f", "n"], number: ["p"], case: ["gen"] }
+    ];
+
+    let validArticles = [];
+    let currentFilters = { gender: [], number: [], case: [] };
+    
+    let currentArticle = null;
+    let lastArticle = null; // Для запоминания последнего вопроса
+    let selectedGender = null;
+    let selectedNumber = null;
+    let selectedCase = null;
+
+    function initGame() {
+        applySettings();
+    }
+
+    function applySettings() {
+        const checkboxes = document.querySelectorAll('.filter-chk');
+        const filters = { gender: [], number: [], case: [] };
+        
+        checkboxes.forEach(chk => {
+            if(chk.checked) filters[chk.dataset.type].push(chk.value);
+        });
+
+        if (filters.gender.length === 0 || filters.number.length === 0 || filters.case.length === 0) {
+            alert("Выберите хотя бы один пункт в каждой категории!");
+            return; 
+        }
+
+        validArticles = allArticles.filter(art => {
+            const gMatch = art.gender.some(g => filters.gender.includes(g));
+            const nMatch = art.number.some(n => filters.number.includes(n));
+            const cMatch = art.case.some(c => filters.case.includes(c));
+            return gMatch && nMatch && cMatch;
+        });
+
+        if (validArticles.length === 0) {
+            alert("Нет таких артиклей! Измените настройки.");
+            return;
+        }
+
+        currentFilters = filters;
+        lastArticle = null; // Сброс памяти повторов при смене настроек
+
+        document.getElementById('rowGender').classList.toggle('hidden', filters.gender.length === 1);
+        document.getElementById('rowNumber').classList.toggle('hidden', filters.number.length === 1);
+        document.getElementById('rowCase').classList.toggle('hidden', filters.case.length === 1);
+
+        closeModal('settingsModal');
+        nextQuestion();
+    }
+
+    function nextQuestion() {
+        // Логика предотвращения повторов
+        let newArticle;
+        
+        if (validArticles.length === 1) {
+            // Если всего 1 вариант, выбора нет
+            newArticle = validArticles[0];
+        } else {
+            // Если вариантов > 1, крутим рандом пока не выпадет новый
+            do {
+                newArticle = validArticles[Math.floor(Math.random() * validArticles.length)];
+            } while (newArticle === lastArticle);
+        }
+
+        currentArticle = newArticle;
+        lastArticle = newArticle; // Запоминаем текущий как "последний"
+        
+        // Сброс выбора
+        selectedGender = null;
+        selectedNumber = null;
+        selectedCase = null;
+
+        // Автозаполнение
+        if (currentFilters.gender.length === 1) selectedGender = currentFilters.gender[0];
+        if (currentFilters.number.length === 1) selectedNumber = currentFilters.number[0];
+        if (currentFilters.case.length === 1) selectedCase = currentFilters.case[0];
+        
+        document.getElementById("questionBox").textContent = currentArticle.text;
+        
+        const resultBox = document.getElementById("resultBox");
+        resultBox.textContent = "";
+        resultBox.className = "result-message";
+        
+        document.getElementById("checkBtn").classList.remove("hidden");
+        document.getElementById("nextBtn").classList.add("hidden");
+
+        document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+    }
+
+    function selectOption(type, value, btnElement) {
+        const parent = btnElement.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btnElement.classList.add('selected');
+
+        if (type === 'gender') selectedGender = value;
+        if (type === 'number') selectedNumber = value;
+        if (type === 'case') selectedCase = value;
+    }
+
+    function checkAnswer() {
+        const resultBox = document.getElementById("resultBox");
+        resultBox.classList.add("visible");
+
+        if (!selectedGender || !selectedNumber || !selectedCase) {
+            resultBox.innerHTML = "Пожалуйста, выберите варианты!";
+            resultBox.className = "result-message visible result-wrong";
+            return;
+        }
+
+        const isGenderCorrect = currentArticle.gender.includes(selectedGender);
+        const isNumberCorrect = currentArticle.number.includes(selectedNumber);
+        const isCaseCorrect = currentArticle.case.includes(selectedCase);
+
+        if (isGenderCorrect && isNumberCorrect && isCaseCorrect) {
+            resultBox.textContent = "Правильно! Молодец ??";
+            resultBox.className = "result-message visible result-correct";
+            endRound();
+        } else {
+            const genderMap = { m: "Муж", f: "Жен", n: "Ср" };
+            const numberMap = { s: "Ед", p: "Мн" };
+            const caseMap = { nom: "Именит.", gen: "Родит.", acc: "Винит." };
+
+            const correctGenders = currentArticle.gender.map(g => genderMap[g]).join("/");
+            const correctNumbers = currentArticle.number.map(n => numberMap[n]).join("/");
+            const correctCases = currentArticle.case.map(c => caseMap[c]).join("/");
+
+            resultBox.innerHTML = `
+                <span style="color:var(--error); font-weight:bold; margin-bottom:5px;">Ошибка</span>
+                <div class="correction">
+                    Верно: ${correctGenders} | ${correctNumbers} | ${correctCases}
+                </div>
+            `;
+            resultBox.className = "result-message visible";
+            endRound();
+        }
+    }
+
+    function endRound() {
+        document.getElementById("checkBtn").classList.add("hidden");
+        document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    
+    document.querySelectorAll('.modal-overlay').forEach(ov => {
+        ov.addEventListener('click', function(e) { if(e.target===this) this.classList.remove('open'); });
+    });
+
+    initGame();
+</script>
+
+</body>
+</html>
