@@ -127,28 +127,27 @@
             cursor: pointer; color: var(--text-muted); line-height: 1;
         }
 
-        /* SETTINGS (ОБНОВЛЕНО) */
+        /* SETTINGS */
         .settings-group { margin-bottom: 20px; }
         .settings-title { 
             font-size: 0.9rem; color: var(--primary); 
             font-weight: bold; margin-bottom: 10px; text-transform: uppercase;
         }
-        /* Теперь это Flex, а не Grid */
         .checkbox-grid { 
             display: flex; 
             gap: 8px; 
             width: 100%;
         }
         .checkbox-item {
-            flex: 1; /* Растягиваем равномерно */
+            flex: 1;
             display: flex; 
             align-items: center; 
-            justify-content: center; /* Центрируем контент */
+            justify-content: center; 
             background: rgba(255,255,255,0.05);
-            padding: 10px 5px; /* Меньше отступы по бокам */
+            padding: 10px 5px; 
             border-radius: 8px; 
             cursor: pointer;
-            font-size: 0.9rem; /* Чуть компактнее текст */
+            font-size: 0.9rem;
         }
         .checkbox-item input { 
             accent-color: var(--primary); 
@@ -417,4 +416,28 @@
             resultBox.innerHTML = `
                 <span style="color:var(--error); font-weight:bold; margin-bottom:5px;">Ошибка</span>
                 <div class="correction">
-                    Верно: ${
+                    Верно: ${correctGenders} | ${correctNumbers} | ${correctCases}
+                </div>
+            `;
+            resultBox.className = "result-message visible";
+            endRound();
+        }
+    }
+
+    function endRound() {
+        document.getElementById("checkBtn").classList.add("hidden");
+        document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    
+    document.querySelectorAll('.modal-overlay').forEach(ov => {
+        ov.addEventListener('click', function(e) { if(e.target===this) this.classList.remove('open'); });
+    });
+
+    initGame();
+</script>
+
+</body>
+</html>
