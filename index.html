@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Греческие Артикли (No Repeats)</title>
+    <title>Р“СЂРµС‡РµСЃРєРёРµ РђСЂС‚РёРєР»Рё (No Repeats)</title>
     <style>
         :root {
             --bg-body: #111827;
@@ -162,7 +162,7 @@
         <button class="icon-btn" onclick="openModal('articlesModal')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
         </button>
-        <h1>Греческие Артикли</h1>
+        <h1>Р“СЂРµС‡РµСЃРєРёРµ РђСЂС‚РёРєР»Рё</h1>
         <button class="icon-btn" onclick="openModal('settingsModal')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
@@ -171,119 +171,119 @@
     <div class="article-display" id="questionBox">...</div>
 
     <div id="rowGender" class="input-row">
-        <div class="section-label">Род</div>
+        <div class="section-label">Р РѕРґ</div>
         <div class="options-grid">
-            <div class="option-btn" onclick="selectOption('gender', 'm', this)">Мужской</div>
-            <div class="option-btn" onclick="selectOption('gender', 'f', this)">Женский</div>
-            <div class="option-btn" onclick="selectOption('gender', 'n', this)">Средний</div>
+            <div class="option-btn" onclick="selectOption('gender', 'm', this)">РњСѓР¶СЃРєРѕР№</div>
+            <div class="option-btn" onclick="selectOption('gender', 'f', this)">Р–РµРЅСЃРєРёР№</div>
+            <div class="option-btn" onclick="selectOption('gender', 'n', this)">РЎСЂРµРґРЅРёР№</div>
         </div>
     </div>
 
     <div id="rowNumber" class="input-row">
-        <div class="section-label">Число</div>
+        <div class="section-label">Р§РёСЃР»Рѕ</div>
         <div class="options-grid">
-            <div class="option-btn" onclick="selectOption('number', 's', this)">Единств.</div>
-            <div class="option-btn" onclick="selectOption('number', 'p', this)">Множеств.</div>
+            <div class="option-btn" onclick="selectOption('number', 's', this)">Р•РґРёРЅСЃС‚РІ.</div>
+            <div class="option-btn" onclick="selectOption('number', 'p', this)">РњРЅРѕР¶РµСЃС‚РІ.</div>
         </div>
     </div>
 
     <div id="rowCase" class="input-row">
-        <div class="section-label">Падеж</div>
+        <div class="section-label">РџР°РґРµР¶</div>
         <div class="options-grid">
-            <div class="option-btn" onclick="selectOption('case', 'nom', this)">Именит.</div>
-            <div class="option-btn" onclick="selectOption('case', 'gen', this)">Родит.</div>
-            <div class="option-btn" onclick="selectOption('case', 'acc', this)">Винит.</div>
+            <div class="option-btn" onclick="selectOption('case', 'nom', this)">РРјРµРЅРёС‚.</div>
+            <div class="option-btn" onclick="selectOption('case', 'gen', this)">Р РѕРґРёС‚.</div>
+            <div class="option-btn" onclick="selectOption('case', 'acc', this)">Р’РёРЅРёС‚.</div>
         </div>
     </div>
 
     <div class="action-area">
         <div id="resultBox" class="result-message"></div>
-        <button id="checkBtn" class="action-btn" onclick="checkAnswer()">Проверить</button>
-        <button id="nextBtn" class="action-btn hidden" onclick="nextQuestion()">Следующий ?</button>
+        <button id="checkBtn" class="action-btn" onclick="checkAnswer()">РџСЂРѕРІРµСЂРёС‚СЊ</button>
+        <button id="nextBtn" class="action-btn hidden" onclick="nextQuestion()">РЎР»РµРґСѓСЋС‰РёР№ в†’</button>
     </div>
 </div>
 
 <div class="modal-overlay" id="settingsModal">
     <div class="modal-content">
         <button class="close-modal" onclick="applySettings()">&times;</button>
-        <h2 style="margin-top:0;">Настройки</h2>
-        <p style="color:#9ca3af; font-size:0.9rem; margin-bottom:15px;">Выберите, что тренировать:</p>
+        <h2 style="margin-top:0;">РќР°СЃС‚СЂРѕР№РєРё</h2>
+        <p style="color:#9ca3af; font-size:0.9rem; margin-bottom:15px;">Р’С‹Р±РµСЂРёС‚Рµ, С‡С‚Рѕ С‚СЂРµРЅРёСЂРѕРІР°С‚СЊ:</p>
 
         <div class="settings-group">
-            <div class="settings-title">Род</div>
+            <div class="settings-title">Р РѕРґ</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> Мужской</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Женский</label>
-                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> Средний</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="m" checked> РњСѓР¶СЃРєРѕР№</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="gender" value="f" checked> Р–РµРЅСЃРєРёР№</label>
+                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="gender" value="n" checked> РЎСЂРµРґРЅРёР№</label>
             </div>
         </div>
 
         <div class="settings-group">
-            <div class="settings-title">Число</div>
+            <div class="settings-title">Р§РёСЃР»Рѕ</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="s" checked> Единств.</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="p" checked> Множеств.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="s" checked> Р•РґРёРЅСЃС‚РІ.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="number" value="p" checked> РњРЅРѕР¶РµСЃС‚РІ.</label>
             </div>
         </div>
 
         <div class="settings-group">
-            <div class="settings-title">Падеж</div>
+            <div class="settings-title">РџР°РґРµР¶</div>
             <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> Именит.</label>
-                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Родит.</label>
-                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Винит.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="nom" checked> РРјРµРЅРёС‚.</label>
+                <label class="checkbox-item"><input type="checkbox" class="filter-chk" data-type="case" value="gen" checked> Р РѕРґРёС‚.</label>
+                <label class="checkbox-item checkbox-full"><input type="checkbox" class="filter-chk" data-type="case" value="acc" checked> Р’РёРЅРёС‚.</label>
             </div>
         </div>
 
-        <button class="action-btn" onclick="applySettings()">Применить</button>
+        <button class="action-btn" onclick="applySettings()">РџСЂРёРјРµРЅРёС‚СЊ</button>
     </div>
 </div>
 
 <div class="modal-overlay" id="articlesModal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeModal('articlesModal')">&times;</button>
-        <h2 style="margin-top:0;">Шпаргалка</h2>
+        <h2 style="margin-top:0;">РЁРїР°СЂРіР°Р»РєР°</h2>
         
-        <div class="table-title">Единственное число</div>
+        <div class="table-title">Р•РґРёРЅСЃС‚РІРµРЅРЅРѕРµ С‡РёСЃР»Рѕ</div>
         <table class="greek-table">
-            <tr><th>Падеж</th><th>Муж</th><th>Жен</th><th>Ср</th></tr>
-            <tr><td>Им.</td><td>?</td><td>?</td><td>??</td></tr>
-            <tr><td>Род.</td><td>???</td><td>???</td><td>???</td></tr>
-            <tr><td>Вин.</td><td>???</td><td>???</td><td>??</td></tr>
+            <tr><th>РџР°РґРµР¶</th><th>РњСѓР¶</th><th>Р–РµРЅ</th><th>РЎСЂ</th></tr>
+            <tr><td>РРј.</td><td>Ої</td><td>О·</td><td>П„Ої</td></tr>
+            <tr><td>Р РѕРґ.</td><td>П„ОїП…</td><td>П„О·П‚</td><td>П„ОїП…</td></tr>
+            <tr><td>Р’РёРЅ.</td><td>П„ОїОЅ</td><td>П„О·ОЅ</td><td>П„Ої</td></tr>
         </table>
-        <div class="table-title">Множественное число</div>
+        <div class="table-title">РњРЅРѕР¶РµСЃС‚РІРµРЅРЅРѕРµ С‡РёСЃР»Рѕ</div>
         <table class="greek-table">
-            <tr><th>Падеж</th><th>Муж</th><th>Жен</th><th>Ср</th></tr>
-            <tr><td>Им.</td><td>??</td><td>??</td><td>??</td></tr>
-            <tr><td>Род.</td><td>???</td><td>???</td><td>???</td></tr>
-            <tr><td>Вин.</td><td>????</td><td>???</td><td>??</td></tr>
+            <tr><th>РџР°РґРµР¶</th><th>РњСѓР¶</th><th>Р–РµРЅ</th><th>РЎСЂ</th></tr>
+            <tr><td>РРј.</td><td>ОїО№</td><td>ОїО№</td><td>П„О±</td></tr>
+            <tr><td>Р РѕРґ.</td><td>П„П‰ОЅ</td><td>П„П‰ОЅ</td><td>П„П‰ОЅ</td></tr>
+            <tr><td>Р’РёРЅ.</td><td>П„ОїП…П‚</td><td>П„О№П‚</td><td>П„О±</td></tr>
         </table>
         <br>
-        <button class="action-btn" style="background-color: var(--bg-btn);" onclick="closeModal('articlesModal')">Закрыть</button>
+        <button class="action-btn" style="background-color: var(--bg-btn);" onclick="closeModal('articlesModal')">Р—Р°РєСЂС‹С‚СЊ</button>
     </div>
 </div>
 
 <script>
     const allArticles = [
-        { text: "?", gender: ["m"], number: ["s"], case: ["nom"] },
-        { text: "?", gender: ["f"], number: ["s"], case: ["nom"] },
-        { text: "??", gender: ["n"], number: ["s"], case: ["nom", "acc"] },
-        { text: "???", gender: ["m"], number: ["s"], case: ["acc"] },
-        { text: "???", gender: ["f"], number: ["s"], case: ["acc"] },
-        { text: "???", gender: ["m", "n"], number: ["s"], case: ["gen"] },
-        { text: "???", gender: ["f"], number: ["s"], case: ["gen"] },
-        { text: "??", gender: ["m", "f"], number: ["p"], case: ["nom"] },
-        { text: "??", gender: ["n"], number: ["p"], case: ["nom", "acc"] },
-        { text: "????", gender: ["m"], number: ["p"], case: ["acc"] },
-        { text: "???", gender: ["f"], number: ["p"], case: ["acc"] },
-        { text: "???", gender: ["m", "f", "n"], number: ["p"], case: ["gen"] }
+        { text: "Ої", gender: ["m"], number: ["s"], case: ["nom"] },
+        { text: "О·", gender: ["f"], number: ["s"], case: ["nom"] },
+        { text: "П„Ої", gender: ["n"], number: ["s"], case: ["nom", "acc"] },
+        { text: "П„ОїОЅ", gender: ["m"], number: ["s"], case: ["acc"] },
+        { text: "П„О·ОЅ", gender: ["f"], number: ["s"], case: ["acc"] },
+        { text: "П„ОїП…", gender: ["m", "n"], number: ["s"], case: ["gen"] },
+        { text: "П„О·П‚", gender: ["f"], number: ["s"], case: ["gen"] },
+        { text: "ОїО№", gender: ["m", "f"], number: ["p"], case: ["nom"] },
+        { text: "П„О±", gender: ["n"], number: ["p"], case: ["nom", "acc"] },
+        { text: "П„ОїП…П‚", gender: ["m"], number: ["p"], case: ["acc"] },
+        { text: "П„О№П‚", gender: ["f"], number: ["p"], case: ["acc"] },
+        { text: "П„П‰ОЅ", gender: ["m", "f", "n"], number: ["p"], case: ["gen"] }
     ];
 
     let validArticles = [];
     let currentFilters = { gender: [], number: [], case: [] };
     
     let currentArticle = null;
-    let lastArticle = null; // Для запоминания последнего вопроса
+    let lastArticle = null; // Р”Р»СЏ Р·Р°РїРѕРјРёРЅР°РЅРёСЏ РїРѕСЃР»РµРґРЅРµРіРѕ РІРѕРїСЂРѕСЃР°
     let selectedGender = null;
     let selectedNumber = null;
     let selectedCase = null;
@@ -301,7 +301,7 @@
         });
 
         if (filters.gender.length === 0 || filters.number.length === 0 || filters.case.length === 0) {
-            alert("Выберите хотя бы один пункт в каждой категории!");
+            alert("Р’С‹Р±РµСЂРёС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РїСѓРЅРєС‚ РІ РєР°Р¶РґРѕР№ РєР°С‚РµРіРѕСЂРёРё!");
             return; 
         }
 
@@ -313,12 +313,12 @@
         });
 
         if (validArticles.length === 0) {
-            alert("Нет таких артиклей! Измените настройки.");
+            alert("РќРµС‚ С‚Р°РєРёС… Р°СЂС‚РёРєР»РµР№! РР·РјРµРЅРёС‚Рµ РЅР°СЃС‚СЂРѕР№РєРё.");
             return;
         }
 
         currentFilters = filters;
-        lastArticle = null; // Сброс памяти повторов при смене настроек
+        lastArticle = null; // РЎР±СЂРѕСЃ РїР°РјСЏС‚Рё РїРѕРІС‚РѕСЂРѕРІ РїСЂРё СЃРјРµРЅРµ РЅР°СЃС‚СЂРѕРµРє
 
         document.getElementById('rowGender').classList.toggle('hidden', filters.gender.length === 1);
         document.getElementById('rowNumber').classList.toggle('hidden', filters.number.length === 1);
@@ -329,28 +329,28 @@
     }
 
     function nextQuestion() {
-        // Логика предотвращения повторов
+        // Р›РѕРіРёРєР° РїСЂРµРґРѕС‚РІСЂР°С‰РµРЅРёСЏ РїРѕРІС‚РѕСЂРѕРІ
         let newArticle;
         
         if (validArticles.length === 1) {
-            // Если всего 1 вариант, выбора нет
+            // Р•СЃР»Рё РІСЃРµРіРѕ 1 РІР°СЂРёР°РЅС‚, РІС‹Р±РѕСЂР° РЅРµС‚
             newArticle = validArticles[0];
         } else {
-            // Если вариантов > 1, крутим рандом пока не выпадет новый
+            // Р•СЃР»Рё РІР°СЂРёР°РЅС‚РѕРІ > 1, РєСЂСѓС‚РёРј СЂР°РЅРґРѕРј РїРѕРєР° РЅРµ РІС‹РїР°РґРµС‚ РЅРѕРІС‹Р№
             do {
                 newArticle = validArticles[Math.floor(Math.random() * validArticles.length)];
             } while (newArticle === lastArticle);
         }
 
         currentArticle = newArticle;
-        lastArticle = newArticle; // Запоминаем текущий как "последний"
+        lastArticle = newArticle; // Р—Р°РїРѕРјРёРЅР°РµРј С‚РµРєСѓС‰РёР№ РєР°Рє "РїРѕСЃР»РµРґРЅРёР№"
         
-        // Сброс выбора
+        // РЎР±СЂРѕСЃ РІС‹Р±РѕСЂР°
         selectedGender = null;
         selectedNumber = null;
         selectedCase = null;
 
-        // Автозаполнение
+        // РђРІС‚РѕР·Р°РїРѕР»РЅРµРЅРёРµ
         if (currentFilters.gender.length === 1) selectedGender = currentFilters.gender[0];
         if (currentFilters.number.length === 1) selectedNumber = currentFilters.number[0];
         if (currentFilters.case.length === 1) selectedCase = currentFilters.case[0];
@@ -382,7 +382,7 @@
         resultBox.classList.add("visible");
 
         if (!selectedGender || !selectedNumber || !selectedCase) {
-            resultBox.innerHTML = "Пожалуйста, выберите варианты!";
+            resultBox.innerHTML = "РџРѕР¶Р°Р»СѓР№СЃС‚Р°, РІС‹Р±РµСЂРёС‚Рµ РІР°СЂРёР°РЅС‚С‹!";
             resultBox.className = "result-message visible result-wrong";
             return;
         }
@@ -392,22 +392,22 @@
         const isCaseCorrect = currentArticle.case.includes(selectedCase);
 
         if (isGenderCorrect && isNumberCorrect && isCaseCorrect) {
-            resultBox.textContent = "Правильно! Молодец ??";
+            resultBox.textContent = "РџСЂР°РІРёР»СЊРЅРѕ! РњРѕР»РѕРґРµС† рџЋ‰";
             resultBox.className = "result-message visible result-correct";
             endRound();
         } else {
-            const genderMap = { m: "Муж", f: "Жен", n: "Ср" };
-            const numberMap = { s: "Ед", p: "Мн" };
-            const caseMap = { nom: "Именит.", gen: "Родит.", acc: "Винит." };
+            const genderMap = { m: "РњСѓР¶", f: "Р–РµРЅ", n: "РЎСЂ" };
+            const numberMap = { s: "Р•Рґ", p: "РњРЅ" };
+            const caseMap = { nom: "РРјРµРЅРёС‚.", gen: "Р РѕРґРёС‚.", acc: "Р’РёРЅРёС‚." };
 
             const correctGenders = currentArticle.gender.map(g => genderMap[g]).join("/");
             const correctNumbers = currentArticle.number.map(n => numberMap[n]).join("/");
             const correctCases = currentArticle.case.map(c => caseMap[c]).join("/");
 
             resultBox.innerHTML = `
-                <span style="color:var(--error); font-weight:bold; margin-bottom:5px;">Ошибка</span>
+                <span style="color:var(--error); font-weight:bold; margin-bottom:5px;">РћС€РёР±РєР°</span>
                 <div class="correction">
-                    Верно: ${correctGenders} | ${correctNumbers} | ${correctCases}
+                    Р’РµСЂРЅРѕ: ${correctGenders} | ${correctNumbers} | ${correctCases}
                 </div>
             `;
             resultBox.className = "result-message visible";
